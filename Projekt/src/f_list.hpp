@@ -20,9 +20,13 @@ private:
 public:
     f_list();
     f_list(const f_list<T>& other);
+    f_list(f_list<T>&& other);
     ~f_list();
     void add(T val);
     void out() const;
+
+    f_list<T>& operator = (const f_list<T>& right);
+    f_list<T>& operator = (f_list<T>&& right);
 };
 
 #include "f_list.tpp"
