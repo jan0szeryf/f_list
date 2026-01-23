@@ -11,14 +11,18 @@ private:
 
     struct node {
         T val;
-        std::unique_ptr<node> next;
+        std::unique_ptr<node> next = nullptr;
+        node(T v) : val(v), next(nullptr) {}
     };
 
     std::unique_ptr<node> first;
 
 public:
+    f_list();
+    f_list(const f_list<T>& other);
+    ~f_list();
     void add(T val);
-    void out();
+    void out() const;
 };
 
 #include "f_list.tpp"
