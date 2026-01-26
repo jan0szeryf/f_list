@@ -1,5 +1,6 @@
 #include <iostream>
 #include <memory>
+#include <fstream>
 
 #ifndef F_LIST_HPP
 #define F_LIST_HPP
@@ -22,8 +23,14 @@ public:
     f_list(const f_list<T>& other);
     f_list(f_list<T>&& other);
     ~f_list();
+    unsigned int get_size() const;
     void add(T val);
     void out() const;
+    void remove_at(unsigned int index);
+    unsigned int find(T val) const;
+    void sort(bool ascending = true);
+    void serialize(const std::string& filename) const;
+    void deserialize(const std::string& filename);
 
     f_list<T>& operator = (const f_list<T>& right);
     f_list<T>& operator = (f_list<T>&& right);
