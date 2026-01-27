@@ -101,7 +101,7 @@ unsigned int f_list<T>::find(T val) const {
 };
 
 template <typename T>
-void f_list<T>::sort(bool ascending) {
+void f_list<T>::sort() {
     if(size < 2) {
         return;
     }
@@ -111,12 +111,27 @@ void f_list<T>::sort(bool ascending) {
         values.push_back(cur->val);
         cur = cur->next.get();
     }
-    if(ascending) {
-        std::sort(values.begin(), values.end());
-    } else {
-        std::sort(values.begin(), values.end());
-        std::reverse(values.begin(), values.end());
+    std::sort(values.begin(), values.end());
+    
+    cur = first.get();
+    for(const auto& v : values) {
+        cur->val = v;
+        cur = cur->next.get();
     }
+}
+
+template <typename T>
+void f_list<T>::sort(std::function<bool(const T&, const T&)> comparator) {
+    if(size < 2) {
+        return;
+    }
+    std::vector<T> values;
+    node* cur = first.get();
+    while(cur) {
+        values.push_back(cur->val);
+        cur = cur->next.get();
+    }
+    std::sort(values.begin(), values.end(), comparator);
     cur = first.get();
     for(const auto& v : values) {
         cur->val = v;

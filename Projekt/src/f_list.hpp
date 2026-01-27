@@ -1,6 +1,7 @@
 #include <iostream>
 #include <memory>
 #include <fstream>
+#include <functional>
 
 #ifndef F_LIST_HPP
 #define F_LIST_HPP
@@ -28,7 +29,9 @@ public:
     void out() const;
     void remove_at(unsigned int index);
     unsigned int find(T val) const;
-    void sort(bool ascending = true);
+    void sort();
+    void sort(std::function<bool(const T&, const T&)> comparator);
+
     void serialize(const std::string& filename) const;
     void deserialize(const std::string& filename);
 

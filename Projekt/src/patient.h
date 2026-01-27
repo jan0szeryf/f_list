@@ -30,6 +30,20 @@ public:
         return patients;
     }
 
+    std::string get_name() const {
+        return name;
+    }
+
+    int get_age() const {
+        return age;
+    }
+
+
+
+    bool operator == (const Patient& other) const {
+        return name == other.name && age == other.age;
+    }
+
     friend std::ostream& operator<<(std::ostream& os, const Patient& patient) {
         os << "Imie i nazwisko: " << patient.name << ", Wiek: " << patient.age;
         return os;

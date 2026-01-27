@@ -29,6 +29,20 @@ public:
         return doctors;
     }
 
+    std::string get_name() const {
+        return name;
+    }
+
+    std::string get_specialization() const {
+        return specialization;
+    }
+
+    
+
+    bool operator == (const Doctor& other) const {
+        return name == other.name && specialization == other.specialization;
+    }
+
     friend std::ostream& operator<<(std::ostream& os, const Doctor& doctor) {
         os << "Imie i nazwisko: " << doctor.name << ", Specjalizacja: " << doctor.specialization;
         return os;
