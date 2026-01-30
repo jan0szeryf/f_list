@@ -1,7 +1,6 @@
 #include "f_list.hpp"
 #include <algorithm>
 #include <vector>
-#include <istream>
 
 template <typename T>
 f_list<T>::f_list() {first = nullptr;};
