@@ -71,7 +71,7 @@ int main(int cargs, char** vargs) {
         }
         std::cout << "  Lekarz przyjmujacy: " << doctors.at(doc_id) << "\n";
         
-        std::cout << "  Pacjent przyjety i obsluzony.\n";
+        std::cout << "  Pacjent: " << queue.at(0) << ", przyjety i obsluzony.\n";
         
         // Usunięcie pacjenta z kolejki
         queue.remove_at(0);
