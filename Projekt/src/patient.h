@@ -38,6 +38,24 @@ public:
         return age;
     }
 
+    void serialize(std::ostream& os) const {
+        os << name << ';' << age << '\n';
+    }
+
+    bool deserialize(std::istream& is) {
+        std::string line;
+        if (!std::getline(is, line)) return false;
+        std::stringstream ss(line);
+        std::string n;
+        int a;
+        if (std::getline(ss, n, ';') && ss >> a) {
+            name = n;
+            age = a;
+            return true;
+        }
+        return false;
+    }
+
 
 
     bool operator == (const Patient& other) const {
@@ -48,7 +66,6 @@ public:
         os << "Imie i nazwisko: " << patient.name << ", Wiek: " << patient.age;
         return os;
     }
-
 private:
     std::string name;
     int age;

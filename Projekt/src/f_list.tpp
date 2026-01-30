@@ -1,6 +1,7 @@
 #include "f_list.hpp"
 #include <algorithm>
 #include <vector>
+#include <istream>
 
 template <typename T>
 f_list<T>::f_list() {first = nullptr;};
@@ -101,6 +102,18 @@ unsigned int f_list<T>::find(T val) const {
 };
 
 template <typename T>
+const T& f_list<T>::at(unsigned int index) const {
+    if (index >= size || index < 0) {
+        throw std::out_of_range("Index out of range");
+    }
+    node* cur = first.get();
+    for (unsigned int i = 0; i < index; ++i) {
+        cur = cur->next.get();
+    }
+    return cur->val;
+};
+
+template <typename T>
 void f_list<T>::sort() {
     if(size < 2) {
         return;
@@ -140,17 +153,20 @@ void f_list<T>::sort(std::function<bool(const T&, const T&)> comparator) {
 }
 
 template <typename T>
-void f_list<T>::serialize(const std::string& filename) const {
+template <typename Serializer>
+void f_list<T>::serialize(const std::string& filename, Serializer ser) const {
     std::ofstream file(filename, std::ios::binary);
     if (!file) {
         throw std::runtime_error("Unable to open file for writing: " + filename);
     }
 
+    // Write the size of the list first
     file.write(reinterpret_cast<const char*>(&size), sizeof(size));
 
+    // Write each element using the provided serializer
     node* cur = first.get();
     while (cur) {
-        file.write(reinterpret_cast<const char*>(&cur->val), sizeof(T));
+        ser(file, cur->val);  // Call the serializer lambda/functor
         cur = cur->next.get();
     }
 
@@ -158,7 +174,8 @@ void f_list<T>::serialize(const std::string& filename) const {
 }
 
 template <typename T>
-void f_list<T>::deserialize(const std::string& filename) {
+template <typename Deserializer>
+void f_list<T>::deserialize(const std::string& filename, Deserializer deser) {
     std::ifstream file(filename, std::ios::binary);
     if (!file) {
         throw std::runtime_error("Unable to open file for reading: " + filename);
@@ -167,14 +184,15 @@ void f_list<T>::deserialize(const std::string& filename) {
     while (first) {
         first = std::move(first->next);
     }
+    unsigned int list_size = 0;
+
+    file.read(reinterpret_cast<char*>(&list_size), sizeof(list_size));
+
     size = 0;
-
-    unsigned int new_size;
-    file.read(reinterpret_cast<char*>(&new_size), sizeof(new_size));
-
-    for (unsigned int i = 0; i < new_size; ++i) {
-        T val;
-        file.read(reinterpret_cast<char*>(&val), sizeof(T));
+    
+    for (int i = 0; i < list_size; ++i) {
+        T val{};
+        if (!deser(file, val)) break;  // Call the deserializer; it returns bool (success)
         add(val);
     }
 

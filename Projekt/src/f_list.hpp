@@ -29,11 +29,14 @@ public:
     void out() const;
     void remove_at(unsigned int index);
     unsigned int find(T val) const;
+    const T& at(unsigned int index) const;
     void sort();
     void sort(std::function<bool(const T&, const T&)> comparator);
 
-    void serialize(const std::string& filename) const;
-    void deserialize(const std::string& filename);
+    template <typename Serializer>
+    void serialize(const std::string& filename, Serializer ser) const;
+    template <typename Serializer>
+    void deserialize(const std::string& filename, Serializer ser);
 
     f_list<T>& operator = (const f_list<T>& right);
     f_list<T>& operator = (f_list<T>&& right);

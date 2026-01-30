@@ -37,6 +37,23 @@ public:
         return specialization;
     }
 
+    void serialize(std::ostream& os) const {
+        os << name << ';' << specialization << '\n';
+    }
+
+    bool deserialize(std::istream& is) {
+        std::string line;
+        if (!std::getline(is, line)) return false;
+        std::stringstream ss(line);
+        std::string n, s;
+        if (std::getline(ss, n, ';') && std::getline(ss, s)) {
+            name = n;
+            specialization = s;
+            return true;
+        }
+        return false;
+    }
+
     
 
     bool operator == (const Doctor& other) const {
@@ -47,7 +64,6 @@ public:
         os << "Imie i nazwisko: " << doctor.name << ", Specjalizacja: " << doctor.specialization;
         return os;
     }
-
 private:
     std::string name;
     std::string specialization;
